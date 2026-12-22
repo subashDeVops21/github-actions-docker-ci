@@ -7,7 +7,9 @@ FROM python:3.12-slim
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
 COPY --from=build /wheels /wheels
-RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
+RUN pip install --no-cache-dir --upgrade pip \
+ && pip install --no-cache-dir /wheels/* \
+ && rm -rf /wheels
 COPY app ./app
 USER app
 EXPOSE 5000
